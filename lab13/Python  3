@@ -1,0 +1,76 @@
+from collections import deque
+
+graph = {}
+
+
+def add_route(a, b):
+    a, b = a.strip(), b.strip()
+    if not a or not b:
+        print("Названия пунктов не могут быть пустыми.")
+        return
+    if a == b:
+        print("Пункты должны отличаться.")
+        return
+    graph.setdefault(a, set()).add(b)
+    graph.setdefault(b, set()).add(a)
+    print(f"Маршрут {a} — {b} добавлен.")
+
+
+def shortest_path(start, end):
+    start, end = start.strip(), end.strip()
+    for point in (start, end):
+        if point not in graph:
+            print(f"Пункта «{point}» нет в графе.")
+            return None
+
+    queue = deque([start])
+    parents = {start: None}
+
+    while queue:
+        current = queue.popleft()
+        if current == end:
+            path = []
+            while current is not None:
+                path.append(current)
+                current = parents[current]
+            return path[::-1]
+        for neighbor in graph[current]:
+            if neighbor not in parents:
+                parents[neighbor] = current
+                queue.append(neighbor)
+
+    return None
+
+
+def show_graph():
+    if not graph:
+        print("Граф пуст.")
+        return
+    for point, neighbors in sorted(graph.items()):
+        print(f"{point}: {', '.join(sorted(neighbors))}")
+
+
+def main():
+    while True:
+        print("\n1 - Добавить маршрут  2 - Показать граф")
+        print("3 - Найти кратчайший путь  0 - Выход")
+        choice = input("Выбор: ").strip()
+        if choice == "1":
+            add_route(input("Откуда: "), input("Куда: "))
+        elif choice == "2":
+            show_graph()
+        elif choice == "3":
+            path = shortest_path(input("Откуда: "), input("Куда: "))
+            if path:
+                print("Путь:", " → ".join(path))
+                print("Шагов:", len(path) - 1)
+            elif path is None and all(p in graph for p in []):
+                pass
+        elif choice == "0":
+            break
+        else:
+            print("Неверный пункт меню.")
+
+
+if __name__ == "__main__":
+    main()
