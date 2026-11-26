@@ -1,0 +1,44 @@
+ocenki = []
+
+while True:
+    print("\n1. Добавить оценку")
+    print("2. Показать все оценки")
+    print("3. Средняя оценка")
+    print("4. Минимальная оценка")
+    print("5. Максимальная оценка")
+    print("0. Выход")
+
+    vibor = input("Выберите действие: ")
+
+    if vibor == "1":
+        ocenka = int(input("Введите оценку: "))
+        ocenki.append(ocenka)
+        print("Оценка добавлена!")
+
+    elif vibor == "2":
+        print("Оценки:", ocenki)
+
+    elif vibor == "3":
+        if len(ocenki) > 0:
+            print("Средняя оценка:", sum(ocenki) / len(ocenki))
+        else:
+            print("Список оценок пуст!")
+
+    elif vibor == "4":
+        if len(ocenki) > 0:
+            print("Минимальная оценка:", min(ocenki))
+        else:
+            print("Список оценок пуст!")
+
+    elif vibor == "5":
+        if len(ocenki) > 0:
+            print("Максимальная оценка:", max(ocenki))
+        else:
+            print("Список оценок пуст!")
+
+    elif vibor == "0":
+        print("Программа завершена!")
+        break
+
+    else:
+        print("Неверный выбор!")
