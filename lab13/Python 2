@@ -1,0 +1,66 @@
+participants = []
+
+
+def add_participant(name):
+    name = " ".join(name.split())
+    if not name:
+        print("Имя не может быть пустым.")
+    elif name.lower() in (p.lower() for p in participants):
+        print(f"«{name}» уже зарегистрирован.")
+    else:
+        participants.append(name)
+        print(f"«{name}» зарегистрирован.")
+
+
+def remove_participant(name):
+    name = " ".join(name.split()).lower()
+    for p in participants:
+        if p.lower() == name:
+            participants.remove(p)
+            print(f"«{p}» удалён.")
+            return
+    print("Такого участника нет в списке.")
+
+
+def search(query):
+    query = query.strip().lower()
+    found = [p for p in participants if query in p.lower()]
+    if found:
+        print("Найдено:")
+        for p in found:
+            print(f"  - {p}")
+    else:
+        print("Ничего не найдено.")
+
+
+def show_sorted(reverse=False):
+    if not participants:
+        print("Список участников пуст.")
+        return
+    for i, p in enumerate(sorted(participants, key=str.lower, reverse=reverse), 1):
+        print(f"{i}. {p}")
+
+
+def main():
+    while True:
+        print("\n1 - Добавить  2 - Удалить  3 - Поиск")
+        print("4 - Сортировка А-Я  5 - Сортировка Я-А  0 - Выход")
+        choice = input("Выбор: ").strip()
+        if choice == "1":
+            add_participant(input("Имя участника: "))
+        elif choice == "2":
+            remove_participant(input("Имя участника: "))
+        elif choice == "3":
+            search(input("Поиск: "))
+        elif choice == "4":
+            show_sorted()
+        elif choice == "5":
+            show_sorted(reverse=True)
+        elif choice == "0":
+            break
+        else:
+            print("Неверный пункт меню.")
+
+
+if __name__ == "__main__":
+    main()
