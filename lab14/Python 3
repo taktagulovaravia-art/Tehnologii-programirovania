@@ -1,0 +1,92 @@
+class SeatBooking:
+    def __init__(self, n):
+        if isinstance(n, bool) or not isinstance(n, int) or n < 1:
+            raise ValueError("Invalid number of seats")
+        self.n = n
+        self._booked = set()
+
+    def _check(self, seat):
+        if isinstance(seat, bool) or not isinstance(seat, int) or not 1 <= seat <= self.n:
+            raise ValueError("Seat out of range")
+
+    def book(self, seat):
+        self._check(seat)
+        if seat in self._booked:
+            raise ValueError("Seat already booked")
+        self._booked.add(seat)
+
+    def is_booked(self, seat):
+        self._check(seat)
+        return seat in self._booked
+
+    def free_seats(self):
+        return [s for s in range(1, self.n + 1) if s not in self._booked]
+
+    def cancel(self, seat):
+        self._check(seat)
+        if seat not in self._booked:
+            raise ValueError("Seat is not booked")
+        self._booked.remove(seat)
+import unittest
+from solution import SeatBooking
+
+
+class SeatBookingTests(unittest.TestCase):
+    def setUp(self):
+        self.hall = SeatBooking(10)
+
+    def test_book_normal(self):
+        self.hall.book(3)
+        self.assertTrue(self.hall.is_booked(3))
+        self.assertFalse(self.hall.is_booked(2))
+
+    def test_first_and_last_seat(self):
+        self.hall.book(1)
+        self.hall.book(10)
+        self.assertTrue(self.hall.is_booked(1))
+        self.assertTrue(self.hall.is_booked(10))
+
+    def test_double_booking(self):
+        self.hall.book(5)
+        with self.assertRaises(ValueError):
+            self.hall.book(5)
+
+    def test_out_of_range_low(self):
+        for bad in (0, -1):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    self.hall.book(bad)
+
+    def test_out_of_range_high(self):
+        with self.assertRaises(ValueError):
+            self.hall.book(11)
+
+    def test_free_seats(self):
+        small = SeatBooking(5)
+        small.book(2)
+        small.book(4)
+        self.assertEqual(small.free_seats(), [1, 3, 5])
+
+
+class CreativeTests(unittest.TestCase):
+    def setUp(self):
+        self.hall = SeatBooking(10)
+
+    def test_cancel_frees_seat(self):
+        self.hall.book(7)
+        self.hall.cancel(7)
+        self.assertFalse(self.hall.is_booked(7))
+
+    def test_rebook_after_cancel(self):
+        self.hall.book(7)
+        self.hall.cancel(7)
+        self.hall.book(7)
+        self.assertTrue(self.hall.is_booked(7))
+
+    def test_cancel_not_booked(self):
+        with self.assertRaises(ValueError):
+            self.hall.cancel(4)
+
+
+if __name__ == "__main__":
+    unittest.main()
