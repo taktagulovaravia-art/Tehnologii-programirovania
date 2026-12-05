@@ -1,0 +1,62 @@
+def grade(score):
+    if isinstance(score, bool) or not isinstance(score, int) or not 0 <= score <= 100:
+        raise ValueError("Invalid score")
+    if score >= 90:
+        return "A"
+    if score >= 75:
+        return "B"
+    if score >= 50:
+        return "C"
+    return "F"
+
+
+def passed(score):
+    return grade(score) != "F"
+import unittest
+import solution
+from solution import grade
+
+
+class GradeTests(unittest.TestCase):
+    def test_normal(self):
+        self.assertEqual(grade(80), "B")
+
+    def test_boundaries_a(self):
+        self.assertEqual(grade(90), "A")
+        self.assertEqual(grade(100), "A")
+
+    def test_boundaries_b(self):
+        self.assertEqual(grade(75), "B")
+        self.assertEqual(grade(89), "B")
+
+    def test_boundaries_c(self):
+        self.assertEqual(grade(50), "C")
+        self.assertEqual(grade(74), "C")
+
+    def test_boundaries_f(self):
+        self.assertEqual(grade(49), "F")
+        self.assertEqual(grade(0), "F")
+
+    def test_invalid(self):
+        for bad in (-1, 101, 85.5, "90", None):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    grade(bad)
+
+
+class CreativeTests(unittest.TestCase):
+    def test_passed_threshold(self):
+        self.assertTrue(solution.passed(50))
+        self.assertFalse(solution.passed(49))
+
+    def test_passed_extremes(self):
+        self.assertTrue(solution.passed(100))
+        self.assertFalse(solution.passed(0))
+
+    def test_passed_invalid(self):
+        with self.assertRaises(ValueError):
+            solution.passed(101)
+
+
+if __name__ == "__main__":
+    unittest.main()
