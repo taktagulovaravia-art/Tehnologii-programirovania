@@ -1,0 +1,39 @@
+def is_even(n):
+    if isinstance(n, bool) or not isinstance(n, int):
+        raise ValueError("Invalid input: integer required")
+    return n % 2 == 0
+import unittest
+from solution import is_even
+
+
+class EvenTests(unittest.TestCase):
+    def test_normal(self):
+        self.assertTrue(is_even(10))
+        self.assertFalse(is_even(7))
+
+    def test_zero(self):
+        self.assertTrue(is_even(0))
+
+    def test_negative_even(self):
+        self.assertTrue(is_even(-4))
+
+    def test_negative_odd(self):
+        self.assertFalse(is_even(-3))
+
+    def test_invalid(self):
+        for bad in ("5", 3.5, None):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    is_even(bad)
+
+
+class CreativeTests(unittest.TestCase):
+    def test_bool_rejected(self):
+        for bad in (True, False):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    is_even(bad)
+
+
+if __name__ == "__main__":
+    unittest.main()
